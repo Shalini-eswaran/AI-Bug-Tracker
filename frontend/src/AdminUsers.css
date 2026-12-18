@@ -1,0 +1,242 @@
+.admin-users-page {
+  min-height: 100vh;
+  padding: 40px;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(120, 70, 255, 0.18),
+      transparent 35%
+    ),
+    #09090f;
+  color: #ffffff;
+}
+
+.admin-users-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 20px;
+  background: rgba(20, 20, 32, 0.95);
+  border: 1px solid rgba(150, 100, 255, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.admin-users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a98cff;
+}
+
+.admin-users-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.admin-description {
+  margin-top: 8px;
+  color: #9d9daf;
+}
+
+.admin-back-btn {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #252537;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-back-btn:hover {
+  background: #353550;
+}
+
+/* STATS */
+
+.user-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.user-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #151522;
+  border: 1px solid #292940;
+}
+
+.user-stat > span {
+  font-size: 26px;
+}
+
+.user-stat strong {
+  display: block;
+  font-size: 24px;
+}
+
+.user-stat small {
+  color: #9696a8;
+}
+
+/* TABLE */
+
+.users-table-wrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #292940;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.users-table th {
+  padding: 16px;
+  text-align: left;
+  background: #191927;
+  color: #aaa0ff;
+  font-size: 13px;
+}
+
+.users-table td {
+  padding: 16px;
+  border-top: 1px solid #292940;
+  color: #dddddf;
+}
+
+.users-table tr:hover {
+  background: rgba(130, 90, 255, 0.05);
+}
+
+.user-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7657d9;
+  color: white;
+  font-weight: 700;
+}
+
+/* ROLE */
+
+.role-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.role-badge.admin {
+  background: rgba(255, 190, 70, 0.15);
+  color: #ffc44d;
+}
+
+.role-badge.developer {
+  background: rgba(70, 150, 255, 0.15);
+  color: #70aaff;
+}
+
+.role-badge.user {
+  background: rgba(130, 130, 150, 0.15);
+  color: #b5b5c8;
+}
+
+/* SELECT */
+
+.role-select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #39394e;
+  background: #10101a;
+  color: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.role-select:focus {
+  border-color: #8465e8;
+}
+
+.role-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.no-users {
+  text-align: center;
+  padding: 40px !important;
+  color: #888899 !important;
+}
+
+.loading-text {
+  color: #aaa0ff;
+  text-align: center;
+  padding: 50px;
+}
+
+.admin-users-footer {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(120, 90, 255, 0.08);
+  color: #a9a9bd;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .user-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-users-page {
+    padding: 20px;
+  }
+
+  .admin-users-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 550px) {
+  .user-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-users-card {
+    padding: 20px;
+  }
+
+  .admin-users-header h1 {
+    font-size: 24px;
+  }
+}
