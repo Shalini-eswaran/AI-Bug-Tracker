@@ -5,6 +5,21 @@ const fs = require("fs");
 const path = require("path");
 const mysql = require("mysql2/promise");
 
+function createSslConfig() {
+  if (process.env.DB_SSL_CA) {
+    return {
+      ca: fs.readFileSync(process.env.DB_SSL_CA),
+      rejectUnauthorized: true,
+      minVersion: "TLSv1.2",
+    };
+  }
+
+  return {
+    rejectUnauthorized: false,
+    minVersion: "TLSv1.2",
+  };
+}
+
 const readJSON = (file) =>
   JSON.parse(fs.readFileSync(path.join(__dirname, file), "utf8"));
 
@@ -234,6 +249,7 @@ async function migrate() {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    ssl: createSslConfig(),
     supportBigNumbers: true,
     bigNumberStrings: true
   });
